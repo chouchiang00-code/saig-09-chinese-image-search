@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>照见 · 本地影像检索</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="wrap top">
+ <div class="brand"><img src="/mark.svg" width="38" height="38" alt="">照见 <span>本地影像检索</span></div>
+ <div class="push online"><i></i> 离线运行</div><button id="stats">图库状态</button><button id="add">＋ 导入图片</button>
+</div></header>
+<main class="wrap">
+<section class="box">
+ <div class="meta"><b>描述你要找的画面</b><span class="push" id="mode">正在读取本地图库…</span></div>
+ <form id="query"><div class="bar">
+ <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+ <input id="q" autofocus autocomplete="off" maxlength="120" placeholder="输入中文描述，可带时间和点位，如「东门下午三点后经过的汽车」" aria-label="中文检索描述"><button type="button" id="clearq" title="清空描述">×</button><button id="run" class="primary">检索图片</button></div>
+ <div class="samples"><span>试一试</span><button type="button">路上的红色双层巴士</button><button type="button">长颈鹿站在树旁</button><button type="button">下午三点后海边的冲浪者</button><button class="push link" type="button" id="reset">复位演示</button></div>
+ <div class="filters"><label>摄像头<select id="cam"></select></label><label>开始时间<input type="datetime-local" id="start"></label><label>结束时间<input type="datetime-local" id="end"></label><label>图库范围<select id="scope"><option value="">全部合规图</option><option value="by">仅 CC BY 2.0</option><option value="local">本机导入</option><option value="reviewed">本次描述相关</option></select></label><button id="clearFilters" type="button">清除筛选</button></div></form>
+ <div id="applied"></div>
+</section>
+<section class="strip"><div><h2 id="heading">候选图片</h2><span id="count" role="status"></span></div><div class="push group"><button id="select5">选中前五</button><button id="clearSel">清空选择</button><button id="export" class="dark" disabled>导出原图 (0)</button></div></section>
+<div class="explain"><span>COCO-CN 使用模拟时间与点位，导入图按录入值显示</span><span>仅限本机复核 · 点击原图人工复核</span></div>
+<div id="error" hidden role="alert"><span></span><button>重试</button></div>
+<section id="cards"></section>
+<div id="page"><button id="previous">上一页</button><span id="pageNo"></span><button id="next">下一页</button></div>
+</main>
+<dialog id="info"><button class="close" aria-label="关闭">×</button><h2>图库与索引</h2><div id="details"></div></dialog>
+<dialog id="upload"><button class="close" aria-label="关闭">×</button><h2>导入本机图片</h2>
+ <p>只处理单张静态图片。禁止真实监控图、视频截帧及未经同意的自摄人物图。</p>
+ <form id="uploadForm"><label class="file">选择 JPG、PNG 或 WebP · 最大 12 MB<input type="file" id="file" required accept="image/jpeg,image/png,image/webp"></label>
+ <div class="two"><label>图片时间<input type="datetime-local" id="stamp" required></label><label>点位名称<input id="newcam" maxlength="30" required placeholder="自定义名称"></label></div>
+ <label>来源类别<select id="source" required><option value="">请选择</option><option>已核实许可的公开图</option><option>AI 生成图</option><option>已获同意的自摄图</option></select></label>
+ <label>来源及许可依据<input id="license" required maxlength="180" placeholder="作者、数据集、许可证或自摄授权说明"></label>
+ <label>中文描述<input id="caption" maxlength="240" placeholder="可选 · 留空时仅依靠本地视觉编码"></label>
+ <label class="agree"><input id="agreed" required type="checkbox">我已核实来源与授权，仅导入获准本地处理的图片</label><div class="notice" id="uploadMsg"></div><button class="primary full" id="save">导入并建立索引</button></form>
+</dialog>
+<dialog id="preview"><button class="close" aria-label="关闭">×</button><div class="preview"><div class="stage"><img id="original" alt="原图"></div><div class="side"><div id="meta"></div>
+ <h3>人工复核</h3><div id="reviews"><button>相关</button><button>误报</button><button>忽略</button></div><p id="reviewMsg"></p>
+ <button class="dark full" id="single">导出这张原图</button></div></div></dialog>
+<dialog id="result"><button class="close" aria-label="关闭">×</button><h2>原图已导出</h2><div id="files"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
